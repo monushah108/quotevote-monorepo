@@ -265,5 +265,9 @@ export const verifyToken = async (authToken) => {
     } else if (err.name === 'TokenExpiredError') {
       throw new AuthenticationError('Access token has expired')
     }
+    // Every other jwt failure (NotBeforeError, and anything jsonwebtoken adds
+    // later) must still throw. Falling through returned `undefined`, which the
+    // GraphQL context accepted as a valid user and later dereferenced.
+    throw new AuthenticationError('Invalid access token');
   }
 }
